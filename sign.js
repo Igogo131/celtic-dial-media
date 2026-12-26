@@ -1,6 +1,7 @@
 'use strict';
 
 const button = document.querySelector('#request');
+const chooseWallet = document.querySelector('#choose-wallet');
 const status = document.querySelector('#status');
 const connectedAccount = document.querySelector('#connected-account');
 let connector;
@@ -53,6 +54,7 @@ async function requestSignature(account) {
   }
   busy = true;
   button.disabled = true;
+  chooseWallet.disabled = true;
   try {
     await checkPublishedFiles();
     status.textContent = 'Подтвердите обновление в Gram Wallet. Сверьте контракт и сумму.';
@@ -69,6 +71,29 @@ async function requestSignature(account) {
   } finally {
     busy = false;
     button.disabled = finished;
+    chooseWallet.disabled = finished;
+  }
+}
+
+async function openConnection(useGramWallet) {
+  if (connector.account && (!isOwner(connector.account) || !useGramWallet)) {
+    await connector.disconnect();
+  }
+  if (connector.account) {
+    await requestSignature(connector.account);
+    return;
+  }
+  armOnConnect = true;
+  status.textContent = 'Подключите кошелёк UQBvBW6l…r37M. Запрос на подпись откроется автоматически.';
+  try {
+    if (useGramWallet) {
+      await connector.openSingleWalletModal('gramwallet');
+    } else {
+      await connector.openModal();
+    }
+  } catch {
+    armOnConnect = false;
+    status.textContent = 'Окно подключения не открылось. Повторите попытку.';
   }
 }
 
@@ -89,26 +114,12 @@ async function setup() {
         }
       }
     });
-    button.addEventListener('click', async () => {
-      if (connector.account && !isOwner(connector.account)) {
-        await connector.disconnect();
-      }
-      if (connector.account) {
-        await requestSignature(connector.account);
-        return;
-      }
-      armOnConnect = true;
-      status.textContent = 'Подключите Gram Wallet владельца коллекции. После подключения запрос откроется автоматически.';
-      try {
-        await connector.openSingleWalletModal('telegram');
-      } catch {
-        armOnConnect = false;
-        status.textContent = 'Окно подключения не открылось. Повторите попытку.';
-      }
-    });
+    button.addEventListener('click', () => void openConnection(true));
+    chooseWallet.addEventListener('click', () => void openConnection(false));
     status.textContent = 'Файлы проверены. Кошелёк предложит отдельную подпись для изменения метаданных.';
     showAccount(connector.account);
     button.disabled = false;
+    chooseWallet.disabled = false;
   } catch (error) {
     status.textContent = error.message;
   }

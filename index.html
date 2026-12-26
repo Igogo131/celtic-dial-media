@@ -16,6 +16,7 @@
   a { color: #b9ee89; }
   button { padding: .8rem 1.15rem; border: 0; border-radius: .6rem; background: #b9ee89; color: #192218; font: inherit; font-weight: 650; cursor: pointer; }
   button:disabled { opacity: .5; cursor: default; }
+  .secondary { background: transparent; color: #b9ee89; }
   #status { min-height: 3rem; }
 </style>
 <main>
@@ -30,6 +31,7 @@
     <dt>Файлы</dt><dd><a href="./0/meta.json">Метаданные</a> · <a href="./0/animation.json">Lottie</a></dd>
   </dl>
   <button id="request" type="button" disabled>Подключить Gram Wallet и открыть подпись</button>
+  <button id="choose-wallet" class="secondary" type="button" disabled>Другой кошелёк</button>
   <p id="status" role="status" aria-live="polite">Проверяем опубликованные файлы…</p>
 </main>
 <script defer src="https://unpkg.com/@tonconnect/ui@6.2.2/dist/tonconnect-ui.min.js"
