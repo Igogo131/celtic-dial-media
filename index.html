@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swis Watch #2857 · Подпись обновления</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; }
+  body { margin: 0; background: #191d1e; color: #f6f7f5; }
+  main { width: min(100% - 2rem, 590px); margin: 7vh auto; }
+  header { display: flex; align-items: center; gap: 1rem; }
+  header img { width: 80px; border-radius: 1rem; }
+  h1 { margin: 0; font-size: clamp(1.4rem, 4vw, 1.9rem); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .6rem 1rem; margin: 2rem 0; }
+  dt { color: #b4bfbb; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  a { color: #b9ee89; }
+  button { padding: .8rem 1.15rem; border: 0; border-radius: .6rem; background: #b9ee89; color: #192218; font: inherit; font-weight: 650; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { min-height: 3rem; }
+</style>
+<main>
+  <header><img src="./0/image.png" alt=""><h1>Swis Watch #2857</h1></header>
+  <p>Обновление метаданных существующего NFT Celtic Dial. Подтвердите вызов контракта в Gram Wallet.</p>
+  <dl>
+    <dt>Действие</dt><dd>Установить Onyx Black и Lottie для Token ID 0</dd>
+    <dt>Контракт</dt><dd><a href="https://tonviewer.com/EQCaCwlnlilAZz56-TAYmiCTeSdVzg9ntx8sjca11xjAEc-N">EQCaCwln…jAEc-N</a></dd>
+    <dt>Сумма сообщения</dt><dd>0,005 GRAM + комиссия сети</dd>
+    <dt>Файлы</dt><dd><a href="./0/meta.json">Метаданные</a> · <a href="./0/animation.json">Lottie</a></dd>
+  </dl>
+  <button id="request" type="button" disabled>Подключить Gram Wallet и открыть подпись</button>
+  <p id="status" role="status" aria-live="polite">Проверяем опубликованные файлы…</p>
+</main>
+<script defer src="https://unpkg.com/@tonconnect/ui@6.2.2/dist/tonconnect-ui.min.js"
+ integrity="sha384-tGYH3eGsJLvV55NBjSFnMpvk3JnZSaEXXntJbG0Ir5vU2o6mojIVUQq3VsVppwt/"
+ crossorigin="anonymous"></script>
+<script defer src="./signing-config.js"></script>
+<script defer src="./sign.js"></script>
