@@ -1,0 +1,21 @@
+{
+  "name": "Swis Watch #001",
+  "description": "Зелёный дисплей показывает 12:50. Часы поворачиваются, и из корпуса появляется рука с поднятым большим пальцем. Трёхсекундная петля с узором Celtic Cross на чёрном фоне. Векторная адаптация по мотивам Telegram Swiss Watch.",
+  "marketplace": "getgems.io",
+  "attributes": [
+    {
+      "trait_type": "Model",
+      "value": "Pip-Boy"
+    },
+    {
+      "trait_type": "Backdrop",
+      "value": "Black"
+    },
+    {
+      "trait_type": "Symbol",
+      "value": "Celtic Cross"
+    }
+  ],
+  "image": "https://s.getgems.io/nft/c/6b2eb8d0df4249a1ae485776/0/image.png",
+  "lottie": "https://igogo131.github.io/celtic-dial-media/0/animation.json"
+}
