@@ -2,6 +2,7 @@
 
 const button = document.querySelector('#request');
 const status = document.querySelector('#status');
+const connectedAccount = document.querySelector('#connected-account');
 let connector;
 let armOnConnect = false;
 let busy = false;
@@ -22,7 +23,24 @@ async function checkPublishedFiles() {
 }
 
 function isOwner(account) {
-  return account?.address?.toLowerCase() === signingConfig.from && account?.chain === signingConfig.network;
+  const address = account?.address?.trim() ?? '';
+  const sameAddress = address.toLowerCase() === signingConfig.from || signingConfig.ownerAddresses.includes(address);
+  return sameAddress && String(account?.chain) === signingConfig.network;
+}
+
+function showAccount(account) {
+  const address = account?.address?.trim();
+  if (!address) {
+    connectedAccount.textContent = 'Ожидает подключения';
+    button.textContent = 'Подключить Gram Wallet и открыть подпись';
+    return;
+  }
+  const network = String(account.chain) === signingConfig.network ? 'TON' : 'сеть ' + String(account.chain ?? 'не указана');
+  connectedAccount.textContent = address.slice(0, 8) + '…' + address.slice(-4) + ' · ' + network;
+  button.textContent = isOwner(account) ? 'Открыть подпись в Gram Wallet' : 'Подключить кошелёк владельца';
+  if (!isOwner(account)) {
+    status.textContent = 'Выберите в Telegram кошелёк UQBvBW6l…r37M в основной сети TON.';
+  }
 }
 
 async function requestSignature(account) {
@@ -46,7 +64,7 @@ async function requestSignature(account) {
     });
     finished = true;
     status.textContent = 'Кошелёк принял запрос. Дождитесь подтверждения операции в TON.';
-  } catch (error) {
+  } catch {
     status.textContent = 'Кошелёк не подтвердил запрос. Проверьте его статус перед повтором.';
   } finally {
     busy = false;
@@ -63,8 +81,8 @@ async function setup() {
     });
     await connector.connectionRestored;
     connector.onStatusChange(wallet => {
+      showAccount(wallet?.account);
       if (wallet?.account) {
-        button.textContent = 'Открыть подпись в Gram Wallet';
         if (armOnConnect) {
           armOnConnect = false;
           void requestSignature(wallet.account);
@@ -83,15 +101,13 @@ async function setup() {
       status.textContent = 'Подключите Gram Wallet владельца коллекции. После подключения запрос откроется автоматически.';
       try {
         await connector.openSingleWalletModal('telegram');
-      } catch (error) {
+      } catch {
         armOnConnect = false;
         status.textContent = 'Окно подключения не открылось. Повторите попытку.';
       }
     });
-    if (connector.account) {
-      button.textContent = 'Открыть подпись в Gram Wallet';
-    }
     status.textContent = 'Файлы проверены. Кошелёк предложит отдельную подпись для изменения метаданных.';
+    showAccount(connector.account);
     button.disabled = false;
   } catch (error) {
     status.textContent = error.message;
